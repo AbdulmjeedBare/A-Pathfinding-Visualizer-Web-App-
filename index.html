@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A* Pathfinder — Neural Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ─── HEADER ──────────────────────────────────────────── -->
+<header>
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    <div class="logo-text">A<span>*</span> PATHFINDER</div>
+  </div>
+  <div class="header-badge">NEURAL GRID v2.0</div>
+</header>
+
+<!-- ─── MAIN ────────────────────────────────────────────── -->
+<div class="main-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- draw mode -->
+    <div>
+      <div class="section-title">Draw Mode</div>
+      <div class="mode-group">
+        <button class="mode-btn active" data-mode="wall">Wall</button>
+        <button class="mode-btn" data-mode="start">Start</button>
+        <button class="mode-btn" data-mode="end">Goal</button>
+      </div>
+    </div>
+
+    <!-- controls -->
+    <div>
+      <div class="section-title">Controls</div>
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-start">▶ Start A*</button>
+        <button class="btn btn-step" id="btn-step">⏭ Step Mode</button>
+        <button class="btn btn-accent" id="btn-maze">⊞ Random Maze</button>
+        <button class="btn btn-warn" id="btn-clear-path">⊘ Clear Path</button>
+        <button class="btn btn-danger" id="btn-clear">✕ Clear Grid</button>
+      </div>
+    </div>
+
+    <!-- heuristic -->
+    <div>
+      <div class="section-title">Heuristic</div>
+      <select id="heuristic-select">
+        <option value="manhattan">Manhattan Distance</option>
+        <option value="euclidean">Euclidean Distance</option>
+        <option value="chebyshev">Chebyshev Distance</option>
+      </select>
+    </div>
+
+    <!-- speed -->
+    <div>
+      <div class="section-title">Speed</div>
+      <div class="slider-wrap">
+        <div class="slider-label"><span>Slow</span><span id="speed-label">50 ms</span><span>Fast</span></div>
+        <input type="range" id="speed-slider" min="5" max="300" value="50" />
+      </div>
+    </div>
+
+    <!-- metrics -->
+    <div>
+      <div class="section-title">Metrics</div>
+      <div class="metrics">
+        <div class="metric-card">
+          <span class="metric-label">Explored</span>
+          <span class="metric-value" id="m-explored">0</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Path Len</span>
+          <span class="metric-value" id="m-pathlen">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Time</span>
+          <span class="metric-value" id="m-time">—</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- legend -->
+    <div>
+      <div class="section-title">Legend</div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#00e5ff"></div>Start Node</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#ff6b35"></div>Goal Node</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#c0213f"></div>Wall</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#003d8f"></div>Open List</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3d006e"></div>Closed List</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#ffd60a"></div>Current Node</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#00c896"></div>Final Path</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- GRID AREA -->
+  <main class="grid-area">
+    <div class="status-bar">
+      <div class="status-dot" id="status-dot"></div>
+      <span id="status-text">Ready — Set start, goal & walls, then run A*</span>
+    </div>
+    <div id="grid-container"></div>
+  </main>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script defer src="script.js"></script>
+</body>
+</html>
